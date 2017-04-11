@@ -52,3 +52,5 @@ Use the following Video Links to Learn about Paging and virtual Memory:
 
 <https://www.youtube.com/watch?v=s9nLiUiFakc>
 ## Assignment 5 : Task Switching 
+
++ Task switching using call gate and Task gate 
