@@ -21,14 +21,18 @@ Modify Assignment -1 in such a way that it can store quiz1, quiz2 and End Sem ma
 
 
 ## Assignment 3
+
 Linux open source development team has requested you to develop a machine dependent low level authentication  mechanism(why?) to provide elevated access rights to some users. The elevated users have the additional benefit of gaining access to segments that are beyond their privilege levels (PLs). For example: Two users with PL1 will be given access to PL0 code/data, after authentication. Note that under normal circumstances, the two users with PL1 will be denied access to PL0 code and data.
 
 In summary, we now have 3 different types of users in the system:
 
 Privileged user​ : who can rightfully access a segment
- Unprivileged user​ : who cannot access a segment
- Elevated User​ : who is not supposed to access, but is granted access to the segment after authentication, as mentioned above.
-Following are the specifications of the solution:
+
+Unprivileged user​ : who cannot access a segment
+
+Elevated User​ : who is not supposed to access, but is granted access to the segment after authentication, as mentioned above.
+
+### Following are the specifications of the solution:
 
 The current user’s password is stored in a read only segment(A) starting at 0xb500
 The system allows two unprivileged users to have this elevated access. The password hashes of the elevated users are stored in a read only segment(B) starting at 0xb600
@@ -37,8 +41,12 @@ When the elevated user tries to perform Mov [ES:0x20], 0xcafe , an interrupt is 
 The ISR retrieves the current user’s password(from A), calculates the hash and checks against the list of elevated user password hashes(from B) one by one.
 If the check succeeds, then the user is an elevated user and needs to be granted access. Therefore, the privilege level of the segment ES is changed to the required privilege level (of 1), so that the elevated user can now access the segment.
 If the check does not succeed, then terminate the system by issuing an “int 3” interrupt, after indicating that something bad has happened.
-Memory Layout:
+### Memory Layout:
+
 a000 - afff : Code Segment
+
 b500 - b5ff : Current User Password (A)
+
 b600 - b6ff : Elevated User's Password repository (B)
+
 b700 - b7ff : PL0 segment which the user tries to access (ES in the example)
