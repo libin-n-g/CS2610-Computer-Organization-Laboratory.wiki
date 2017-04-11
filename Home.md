@@ -44,3 +44,8 @@ In summary, we now have 3 different types of users in the system:
 + b500 - b5ff : Current User Password (A)
 + b600 - b6ff : Elevated User's Password repository (B)
 + b700 - b7ff : PL0 segment which the user tries to access (ES in the example)
+
+## Assignment 4 : Paging and Virtual Memory 
+Use the following Video Links to Learn about Paging and virtual Memory:
+<https://www.youtube.com/watch?v=tdQMmG0gcPo&t=3s>
+<https://www.youtube.com/watch?v=s9nLiUiFakc>
