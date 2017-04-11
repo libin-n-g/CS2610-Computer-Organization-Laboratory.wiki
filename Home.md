@@ -40,7 +40,7 @@ In summary, we now have 3 different types of users in the system:
 * If the check does not succeed, then terminate the system by issuing an “int 3” interrupt, after indicating that something bad has happened.
 ### Memory Layout:
 
- a000 - afff : Code Segment
- b500 - b5ff : Current User Password (A)
- b600 - b6ff : Elevated User's Password repository (B)
- b700 - b7ff : PL0 segment which the user tries to access (ES in the example)
+> a000 - afff : Code Segment
+> b500 - b5ff : Current User Password (A)
+> b600 - b6ff : Elevated User's Password repository (B)
+> b700 - b7ff : PL0 segment which the user tries to access (ES in the example)
